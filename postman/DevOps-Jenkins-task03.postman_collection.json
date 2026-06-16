@@ -1,0 +1,82 @@
+{
+  "info": {
+    "name": "DevOps Jenkins Task 03 API",
+    "description": "Postman collection for testing the Jenkins EC2 GitHub webhook assignment APIs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Search API",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/search"
+      }
+    },
+    {
+      "name": "View API",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/view"
+      }
+    },
+    {
+      "name": "Login API",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"student\",\n  \"password\": \"demo\"\n}"
+        },
+        "url": "{{baseUrl}}/login"
+      }
+    },
+    {
+      "name": "Update Profile API",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Student User\",\n  \"course\": \"DevOps\"\n}"
+        },
+        "url": "{{baseUrl}}/updateprofile"
+      }
+    },
+    {
+      "name": "Delete API",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/del"
+      }
+    }
+  ]
+}
